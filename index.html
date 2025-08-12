@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>V2rayNG_Ghavi - V2Ray Collector</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body {font-family: sans-serif; direction: rtl; background: #f5f5f5; margin: 0; padding: 0;}
+  header {background: #222; color: white; padding: 10px; text-align: center;}
+  main {padding: 20px;}
+  .config-list {background: white; padding: 10px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
+  .config-item {border-bottom: 1px solid #eee; padding: 8px 0; word-wrap: break-word;}
+  .config-item:last-child {border-bottom: none;}
+  footer {background: #222; color: white; text-align: center; padding: 10px; font-size: 14px;}
+  a {color: #00aced; text-decoration: none;}
+</style>
+</head>
+<body>
+<header>
+  <h1>کانفیگ‌های جدید - V2rayNG_Ghavi</h1>
+</header>
+<main>
+  <h2>لیست کانفیگ‌ها</h2>
+  <div id="configs" class="config-list">در حال بارگذاری...</div>
+</main>
+<footer>
+  <p>کانال تلگرام: <a href="https://t.me/V2rayNG_Ghavi" target="_blank">@V2rayNG_Ghavi</a></p>
+</footer>
+<script>
+async function loadConfigs() {
+  try {
+    const res = await fetch("https://gist.githubusercontent.com/Mahyar5803/180f4ad81481ea542c56e29de00898be/raw/8be19fed0de0ba84ec9812e69296dd86a9cf531c/V2ray_Collector");
+    if (!res.ok) throw new Error("خطا در دریافت داده");
+    const text = await res.text();
+    const configs = text.trim().split(/\n+/);const container = document.getElementById("configs");
+container.innerHTML = "";
+configs.forEach(cfg => {
+  const item = document.createElement("div");
+  item.className = "config-item";
+  item.textContent = cfg;
+  container.appendChild(item);
+});
+
+} catch (err) { document.getElementById("configs").textContent = "خطا در بارگذاری کانفیگ‌ها"; console.error(err); } }
+
+loadConfigs(); </script>
+
+</body>
+</html>
